@@ -13,6 +13,7 @@ A quality engineer investigating a rejected PCB needs its production context, bo
 ```bash
 python -m part_trace_replay replay examples --mapping examples/mapping.json --out output/replay
 python -m part_trace_replay show output/replay/replay.json PCB-001
+python -m pip install -r requirements-test.txt
 python -m unittest discover -s tests -v
 ```
 
@@ -54,6 +55,25 @@ The camera records use inspection identifiers, model versions and policy version
 The core reads local files, requires no cloud account, runs offline, and produces byte-for-byte deterministic JSON for identical inputs. It is suitable for developing and testing an integration contract with brownfield data exports. For a live environment, put approved gateways and durable event storage before the replay step, then publish normalized histories to a governed data platform.
 
 The fixture uses fictional identifiers and times. The reference implementation is file replay. It does not integrate with production MES, PLC, historians or a real QMS. Use source-specific contracts and engineer validation before relying on inferred identities in a production quality process.
+
+## PCB inspection image evidence
+
+| Original solder bridge | Reinspection after rework |
+| --- | --- |
+| ![Original solder bridge](examples/synthetic_images/images/pcb-insp-001.png) | ![Reinspection after rework](examples/synthetic_images/images/pcb-reinspect-001.png) |
+
+The generated camera frames show distinct PCB inspection events, including the initial solder bridge, reinspection and unreadable part ID. The camera export contains relative image references and SHA-256 digests. The test reconciles MES/QMS events and verifies that evidence survives histories, retries and quarantine. Images are supporting evidence for the genealogy.
+
+All images are deterministic, procedurally generated test fixtures with explicit expected results. They do not represent photographs of customer equipment. The images, manifest and generation script are committed to the repository.
+
+```bash
+python -m pip install -r requirements-test.txt
+python -m part_trace_replay replay examples/synthetic_images --mapping examples/synthetic_images/mapping.json --out output/image-replay
+python -m part_trace_replay show output/image-replay/replay.json PCB-001
+python -m unittest discover -s tests -v
+```
+
+The source generator can be run with `python -m examples.generate_synthetic_images` from the repository root. Existing committed fixtures can be tested without regenerating them. See the manifest under `examples/synthetic_images/` for sample-level context and expected results.
 
 ## License
 

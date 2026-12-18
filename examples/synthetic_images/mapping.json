@@ -1,0 +1,6 @@
+{
+  "version": "factory-map-v1",
+  "station_aliases": {"cam-east-1": "ST-01", "cam-west-2": "ST-02"},
+  "match_window_seconds": 900,
+  "late_after_seconds": 60
+}
