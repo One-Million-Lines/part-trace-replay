@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "part-trace-replay"
+version = "0.1.0"
+description = "Replay manufacturing part genealogy and quality evidence"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "AI.DATA.VISION"}]
+dependencies = []
+keywords = ["industrial-ai", "manufacturing", "computer-vision"]
+
+[project.urls]
+Repository = "https://github.com/One-Million-Lines/part-trace-replay"
+Homepage = "https://ai-data-vision.fragrant-poetry-678a.workers.dev/"
+
+[project.scripts]
+part-trace-replay = "part_trace_replay.__main__:main"
+
+[tool.setuptools]
+packages = ["part_trace_replay"]
